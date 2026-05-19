@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FLS3N SD 2026 — Menulis Cerita Kota Tangerang</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f5f2eb;
+    --surface: #fffdf8;
+    --border: #d9d4c7;
+    --text: #1a1714;
+    --muted: #7a7468;
+    --accent: #b85c2a;
+    --accent-light: #f5ede6;
+    --accent-dark: #8a3f18;
+    --green: #2d6a4f;
+    --green-bg: #eaf4ee;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--text);
+    color: #fff;
+    padding: 2.5rem 1.5rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 20px,
+      rgba(255,255,255,0.03) 20px,
+      rgba(255,255,255,0.03) 21px
+    );
+  }
+
+  .header-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+
+  header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    font-weight: 400;
+    line-height: 1.2;
+    position: relative;
+    margin-bottom: 0.5rem;
+  }
+
+  header p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    position: relative;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  .search-wrap {
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .search-wrap svg {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 12px 14px 12px 42px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    background: var(--surface);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  input[type="text"]:focus {
+    border-color: var(--accent);
+  }
+
+  input[type="text"]::placeholder { color: var(--muted); }
+
+  .stats {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .stat-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .stat-pill strong { color: var(--text); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .card:hover { border-color: var(--accent); box-shadow: 0 2px 12px rgba(184,92,42,0.08); }
+
+  .num {
+    min-width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    color: var(--accent-dark);
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .info { flex: 1; min-width: 0; }
+
+  .info .nama {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 3px;
+  }
+
+  .info .meta {
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .meta-chip {
+    background: var(--bg);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 11px;
+  }
+
+  .btn-open {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 0.15s, transform 0.1s;
+    white-space: nowrap;
+  }
+
+  .btn-open:hover { background: var(--accent-dark); transform: translateY(-1px); }
+  .btn-open:active { transform: scale(0.97); }
+
+  .withdrawn {
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+    flex-shrink: 0;
+    padding: 8px 0;
+  }
+
+  .empty {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--muted);
+    font-size: 15px;
+    display: none;
+  }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 2rem 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 500px) {
+    .btn-open span { display: none; }
+    .btn-open { padding: 8px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-badge">FLS3N SD 2026</div>
+  <h1>Lomba Menulis Cerita<br>Kota Tangerang</h1>
+  <p>Tingkat Kota &bull; Cabang Menulis Cerita</p>
+</header>
+
+<div class="container">
+  <div class="search-wrap">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+    </svg>
+    <input type="text" id="search" placeholder="Cari nama, sekolah, atau korwil..." oninput="filter()" autocomplete="off" />
+  </div>
+
+  <div class="stats">
+    <div class="stat-pill"><strong id="count">25</strong> peserta aktif</div>
+    <div class="stat-pill"><strong>13</strong> korwil</div>
+    <div class="stat-pill">Kelas <strong>3–5</strong> SD</div>
+  </div>
+
+  <div id="list"></div>
+  <div class="empty" id="empty">Tidak ada peserta yang cocok.</div>
+</div>
+
+<footer>FLS3N SD Tingkat Kota Tangerang 2026 &bull; Cabang Menulis Cerita</footer>
+
+<script>
+const peserta = [
+  {no:1, nama:"Afiqah Asyila Rahma Nugraha", korwil:"Batuceper", sekolah:"SDN Batuceper 1", kelas:5, link:"https://docs.google.com/document/d/1qZ9Xei8SyDVDQJKeRJlp8ok1QrasKa7ad3sPNW0bYBY/edit?usp=drivesdk"},
+  {no:2, nama:"Zafira Arsyfatu Rizki", korwil:"Batuceper", sekolah:"SDN Empang Bahagia 1", kelas:4, link:"https://docs.google.com/document/d/10ph67WAx7qk0qmJgb2yuwYXgzs_8AzNrsnlwUR97mCk/edit?usp=drivesdk"},
+  {no:3, nama:"Andara Elmira Shanum", korwil:"Benda", sekolah:"SDN Jurumudi Baru", kelas:4, link:"https://docs.google.com/document/d/1-Ef-cjsMx5su96_IhTHgm9nRhuvqtH2E1iLHVhOKcwQ/edit?usp=drivesdk"},
+  {no:4, nama:"Diva Khansa Salsabila", korwil:"Benda", sekolah:"SDN Jurumudi 4", kelas:5, link:"https://docs.google.com/document/d/11b45qlsl5sf1vYeBAZuL4SNJehLmjj0quBtecyo9eTg/edit?usp=drivesdk"},
+  {no:5, nama:"Nadhira Adzkia", korwil:"Cibodas", sekolah:"SDN Parapat 3", kelas:5, link:"https://docs.google.com/document/d/17PCQygh569MmFnoHQJw78Z0PrJoNjKqjCiKTfJku0nE/edit?usp=drivesdk"},
+  {no:6, nama:"Zielda Nadja Perisa", korwil:"Cibodas", sekolah:"SDN Parapat 2", kelas:4, link:"https://docs.google.com/document/d/17_knTAGvSpgIY4Shna-_VyOKTAskJMRDBUpeFYR0-aQ/edit?usp=drivesdk"},
+  {no:7, nama:"Nareswari Ananda Mutia", korwil:"Ciledug", sekolah:"SDN Sudimara 1", kelas:5, link:"https://docs.google.com/document/d/17cBqQpuh2tyi26m8XIlIhJC2Epa6RB_C1vq8W8t98bs/edit?usp=drivesdk"},
+  {no:8, nama:"(mengundurkan diri)", korwil:"Ciledug", sekolah:"-", kelas:"-", link:null},
+  {no:9, nama:"Nabila Hasna Amira", korwil:"Cipondoh", sekolah:"SDN Cipondoh 9", kelas:5, link:"https://docs.google.com/document/d/1CqRuzrhzVSUYT--JYYy9xvJPUvK4qeLkv3HZQEUWJ5o/edit?usp=drivesdk"},
+  {no:10, nama:"Kisha Syanala Syawalifha", korwil:"Cipondoh", sekolah:"SDN Cipondoh 2", kelas:5, link:"https://docs.google.com/document/d/1Fuot4CNwOnbn9yJoV5qOzMqMroHqAr5UK6iPYU8nQSo/edit?usp=drivesdk"},
+  {no:11, nama:"Safira Adellia Putri", korwil:"Jatiuwung", sekolah:"SDN Gandasari 1", kelas:4, link:"https://docs.google.com/document/d/1H96mUMPrHDNKFCXREZgCixxsKm0A2zaxlck8JqW9nHw/edit?usp=drivesdk"},
+  {no:12, nama:"Rinda Askana Sakhi", korwil:"Jatiuwung", sekolah:"SD Islam Al Hidayah", kelas:5, link:"https://docs.google.com/document/d/1Jc82mDPIv-Rvo9P7fY7OyWxdvI5BjRdQfWPFarxU5hw/edit?usp=drivesdk"},
+  {no:13, nama:"Alexa Shanum Nadrina", korwil:"Karang Tengah", sekolah:"SDN Karang Tengah 8", kelas:5, link:"https://docs.google.com/document/d/1LSRrK5iP_T17eLPrLOu6S5pZSflwtN42Ty22TGRKctc/edit?usp=drivesdk"},
+  {no:14, nama:"Bebiana Canito Sinurat", korwil:"Karang Tengah", sekolah:"SDK Sang Timur", kelas:5, link:"https://docs.google.com/document/d/1X16kr2Mv7_H7A_0jjygIln_-fJzWhl9iGsnmkKQaUeU/edit?usp=drivesdk"},
+  {no:15, nama:"Arini Andrea", korwil:"Karawaci", sekolah:"SDN Pabuaran 2", kelas:5, link:"https://docs.google.com/document/d/1ZDgVZexI1_1xGXm9lGsCajwV6Anz4AyEP73916aPApM/edit?usp=drivesdk"},
+  {no:16, nama:"Grace Hadassah", korwil:"Karawaci", sekolah:"SD Bethesda", kelas:5, link:"https://docs.google.com/document/d/1_nzwC8a35WO0ZDDHuR1zTEqlSnvSf8geekItkNn-UaY/edit?usp=drivesdk"},
+  {no:17, nama:"Siti Silah Ramadani", korwil:"Larangan", sekolah:"SDN Kereo 8", kelas:5, link:"https://docs.google.com/document/d/1_rYNyBY91BBtTYpBRZ4Rkvxm4dKDfcERPZ8An7ckQt8/edit?usp=drivesdk"},
+  {no:18, nama:"Maha Fathin Tamamah", korwil:"Larangan", sekolah:"SDN Kreo 1", kelas:5, link:"https://docs.google.com/document/d/1c0CqUXA-OP3JApKI5oGkgzojNWd2U0pirQZwkYII2Ls/edit?usp=drivesdk"},
+  {no:19, nama:"Passya Kurniawan", korwil:"Neglasari", sekolah:"SDN Kedaung Wetan 3", kelas:4, link:"https://docs.google.com/document/d/1iamnK5YyRQvHWpvAsjYN7trY8Mnvpa79PBtrDuxEJxU/edit?usp=drivesdk"},
+  {no:20, nama:"Adeeva Khairunisa", korwil:"Neglasari", sekolah:"SDN Kedaung Wetan 6", kelas:5, link:"https://docs.google.com/document/d/1j6x4x676llzppF2F5RUqmSWhP0iz1yLJVakpTaVq-yo/edit?usp=drivesdk"},
+  {no:21, nama:"Hilya Humairoh Shofa", korwil:"Periuk", sekolah:"SDN Pondok Makmur", kelas:5, link:"https://docs.google.com/document/d/1kGdcAlaQQVTBOWPd2phD9AoF88U0tgZWMV611VIL0SA/edit?usp=drivesdk"},
+  {no:22, nama:"Gladys Humaira Syahfia", korwil:"Periuk", sekolah:"SDN Gebang Raya 1", kelas:5, link:"https://docs.google.com/document/d/1oUgD_kSrsyI2ualX82usEqF5LnyqMbG2kIW1Ty12ICw/edit?usp=drivesdk"},
+  {no:23, nama:"Kirania Fathina Hiroko", korwil:"Pinang", sekolah:"SDN Kunciran 2", kelas:4, link:"https://docs.google.com/document/d/1pso2cj1lqrymuKHzsAhee6_wX1gWjhZ4PTtW-_FUDVg/edit?usp=drivesdk"},
+  {no:24, nama:"Pritha Magdalena Malova Purba Rambe", korwil:"Pinang", sekolah:"SD Markus", kelas:3, link:"https://docs.google.com/document/d/1sZz-cH1AO93xXPKDJRUvMj4kkXtAC9rx7Txc-w3FpRE/edit?usp=drivesdk"},
+  {no:25, nama:"Bintang Naira Ramadhani", korwil:"Tangerang", sekolah:"SDN Tangerang 14", kelas:3, link:"https://docs.google.com/document/d/1u9YDZ84KNWWyupL9RuYiBSM0_Lp3yoYJVO9yXrm7ykg/edit?usp=drivesdk"},
+  {no:26, nama:"Medina Humaira Kanaya Atrinda", korwil:"Tangerang", sekolah:"SDN Sukasari 4", kelas:3, link:"https://docs.google.com/document/d/1zxoAY_TbwgbEYngTOtgdNS8XpSnaJl-_cQtjbUKue1Y/edit?usp=drivesdk"},
+];
+
+let shown = peserta.filter(p => p.link);
+
+function filter() {
+  const q = document.getElementById('search').value.toLowerCase();
+  shown = peserta.filter(p =>
+    p.nama.toLowerCase().includes(q) ||
+    p.sekolah.toLowerCase().includes(q) ||
+    p.korwil.toLowerCase().includes(q)
+  );
+  render();
+}
+
+function render() {
+  const list = document.getElementById('list');
+  const empty = document.getElementById('empty');
+  const count = document.getElementById('count');
+  const active = shown.filter(p => p.link);
+  count.textContent = active.length;
+  if (shown.length === 0) { list.innerHTML = ''; empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+  list.innerHTML = shown.map(p => `
+    <div class="card">
+      <div class="num">${p.no}</div>
+      <div class="info">
+        <div class="nama">${p.nama}</div>
+        <div class="meta">
+          <span class="meta-chip">${p.korwil}</span>
+          <span class="meta-chip">${p.sekolah}</span>
+          ${p.kelas !== '-' ? `<span class="meta-chip">Kelas ${p.kelas}</span>` : ''}
+        </div>
+      </div>
+      ${p.link
+        ? `<a class="btn-open" href="${p.link}" target="_blank" rel="noopener">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>Buka dokumen</span>
+          </a>`
+        : `<span class="withdrawn">Mengundurkan diri</span>`
+      }
+    </div>
+  `).join('');
+}
+
+render();
+</script>
+</body>
+</html>
